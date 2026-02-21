@@ -1,0 +1,223 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative; /* Added for the absolute footer */
+}
+
+.quiz-container {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 800px;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.quiz-header {
+    background-color: #4a00e0;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.quiz-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.quiz-header p {
+    opacity: 0.9;
+}
+
+.quiz-body {
+    padding: 30px;
+}
+
+.question-container {
+    margin-bottom: 25px;
+}
+
+.question-number {
+    font-size: 1rem;
+    color: #4a00e0;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.question-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.option {
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.option:hover:not(.answered) {
+    background-color: #f5f5f5;
+    border-color: #c0c0c0;
+}
+
+.option.selected {
+    background-color: #e3f2fd;
+    border-color: #4a00e0;
+}
+
+/* These classes are now actively used by the JS */
+.option.correct {
+    background-color: #e8f5e9;
+    border-color: #4caf50;
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.option.incorrect {
+    background-color: #ffebee;
+    border-color: #f44336;
+    color: #c62828;
+}
+
+.option input {
+    margin-right: 10px;
+    pointer-events: none; /* Prevents double-clicking issues */
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-prev {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.btn-next {
+    background-color: #4a00e0;
+    color: white;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn:disabled {
+    background-color: #e0e0e0;
+    color: #a0a0a0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.progress-bar {
+    height: 6px;
+    background-color: #e0e0e0;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: #4a00e0;
+    width: 4%;
+    transition: width 0.3s;
+}
+
+.results-container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.results-container h2 {
+    color: #4a00e0;
+    margin-bottom: 20px;
+}
+
+.score {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #4a00e0;
+    margin: 20px 0;
+}
+
+.message {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.btn-restart {
+    background-color: #4a00e0;
+    color: white;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Watermark CSS added */
+.watermark {
+    position: absolute;
+    bottom: 15px;
+    text-align: center;
+    width: 100%;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .quiz-body {
+        padding: 20px;
+    }
+    
+    .question-text {
+        font-size: 1.1rem;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+    }
+}
